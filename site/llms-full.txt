@@ -1,0 +1,123 @@
+# Incremental Coffee — Complete Game Knowledge Base
+
+Incremental Coffee is a free, offline-first idle and incremental coffee roasting game for Android
+published by Caleb Jones (package: com.coffeeinc.game, version: 1.2.1).
+Google Play: https://play.google.com/store/apps/details?id=com.coffeeinc.game
+Official Site: https://impdevjoneslabs.github.io/IncrementalCoffee/
+Contact: joneslabs13@gmail.com
+Monetization: Free to play. No in-app purchases or subscriptions. Optional rewarded video ads only (+1.5x luck boost).
+Saves & Offline: No account required. Local device storage with clipboard export/import. Offline progress starts at 50% efficiency and upgrades to 100%.
+Themes: Dark Roast, Light Paper, Christmas.
+
+## Roll Formula (BeanQuality.kt)
+Each batch rolls top-down from rarest (ONE_TRUE_BEAN) to DARK:
+  stepChance(quality, luck) = min(0.45, (1 / baseDenominator) * max(1, luck))
+DARK receives the remaining probability.
+
+## All 34 Roast Qualities
+1. Dark Roast (DARK) — Group: CLASSIC, Value: 1.00x, Base Step: fallback, Base 1x Odds: 57.6%
+2. Medium Roast (MED) — Group: CLASSIC, Value: 1.60x, Base Step: 1 in 3.80, Base 1x Odds: 20.6%
+3. Light Roast (LIGHT) — Group: CLASSIC, Value: 2.50x, Base Step: 1 in 8.50, Base 1x Odds: 10.4%
+4. Copper Roast (COPP) — Group: METALLIC, Value: 4.00x, Base Step: 1 in 16.0, Base 1x Odds: 5.91%
+5. Bronze Roast (BRNZ) — Group: METALLIC, Value: 6.50x, Base Step: 1 in 34.0, Base 1x Odds: 2.87%
+6. Silver Roast (SILV) — Group: METALLIC, Value: 11.0x, Base Step: 1 in 72.0, Base 1x Odds: 1.37%
+7. Gold Roast (GOLD) — Group: METALLIC, Value: 18.0x, Base Step: 1 in 150, Base 1x Odds: 1 in 151
+8. Platinum Roast (PLAT) — Group: METALLIC, Value: 30.0x, Base Step: 1 in 360, Base 1x Odds: 1 in 361
+9. Titanium Roast (TITA) — Group: METALLIC, Value: 52.0x, Base Step: 1 in 750, Base 1x Odds: 1 in 751
+10. Emerald Roast (EMER) — Group: GEMSTONE, Value: 90.0x, Base Step: 1 in 1.50K, Base 1x Odds: 1 in 1.50K
+11. Sapphire Roast (SAPP) — Group: GEMSTONE, Value: 160x, Base Step: 1 in 3.20K, Base 1x Odds: 1 in 3.20K
+12. Ruby Roast (RUBY) — Group: GEMSTONE, Value: 280x, Base Step: 1 in 6.80K, Base 1x Odds: 1 in 6.80K
+13. Obsidian Roast (OBSI) — Group: GEMSTONE, Value: 480x, Base Step: 1 in 14.0K, Base 1x Odds: 1 in 14.0K
+14. Diamond Roast (DIAM) — Group: GEMSTONE, Value: 850x, Base Step: 1 in 30.0K, Base 1x Odds: 1 in 30.0K
+15. Meteoric Roast (METE) — Group: COSMIC, Value: 1.50Kx, Base Step: 1 in 65.0K, Base 1x Odds: 1 in 65.0K
+16. Solar Roast (SOLR) — Group: COSMIC, Value: 2.80Kx, Base Step: 1 in 140.0K, Base 1x Odds: 1 in 140.0K
+17. Nebula Roast (NEBU) — Group: COSMIC, Value: 5.20Kx, Base Step: 1 in 300.0K, Base 1x Odds: 1 in 300.0K
+18. Pulsar Roast (PULS) — Group: COSMIC, Value: 9.50Kx, Base Step: 1 in 650.0K, Base 1x Odds: 1 in 650.0K
+19. Quasar Roast (QUAS) — Group: COSMIC, Value: 18.0Kx, Base Step: 1 in 1.40M, Base 1x Odds: 1 in 1.40M
+20. Galactic Roast (GALA) — Group: COSMIC, Value: 35.0Kx, Base Step: 1 in 3.00M, Base 1x Odds: 1 in 3.00M
+21. Cosmic Roast (COSM) — Group: COSMIC, Value: 72.0Kx, Base Step: 1 in 7.00M, Base 1x Odds: 1 in 7.00M
+22. Dark Matter Roast (DKMT) — Group: EXOTIC, Value: 150.0Kx, Base Step: 1 in 16.0M, Base 1x Odds: 1 in 16.0M
+23. Light Matter Roast (LTMT) — Group: EXOTIC, Value: 320.0Kx, Base Step: 1 in 36.0M, Base 1x Odds: 1 in 36.0M
+24. Antimatter Roast (ANTI) — Group: EXOTIC, Value: 680.0Kx, Base Step: 1 in 80.0M, Base 1x Odds: 1 in 80.0M
+25. Quantum Foam Roast (QFOAM) — Group: EXOTIC, Value: 1.45Mx, Base Step: 1 in 180.0M, Base 1x Odds: 1 in 180.0M
+26. Tachyon Roast (TACH) — Group: EXOTIC, Value: 3.20Mx, Base Step: 1 in 400.0M, Base 1x Odds: 1 in 400.0M
+27. Singularity Roast (SING) — Group: EXOTIC, Value: 7.00Mx, Base Step: 1 in 900.0M, Base 1x Odds: 1 in 900.0M
+28. Astral Roast (ASTR) — Group: TRANSCENDENT, Value: 16.0Mx, Base Step: 1 in 2.00B, Base 1x Odds: 1 in 2.00B
+29. Void Roast (VOID) — Group: TRANSCENDENT, Value: 38.0Mx, Base Step: 1 in 5.00B, Base 1x Odds: 1 in 5.00B
+30. Hyperdimensional Roast (HYPR) — Group: TRANSCENDENT, Value: 90.0Mx, Base Step: 1 in 12.0B, Base 1x Odds: 1 in 12.0B
+31. Chrono Roast (CHRN) — Group: TRANSCENDENT, Value: 220.0Mx, Base Step: 1 in 30.0B, Base 1x Odds: 1 in 30.0B
+32. Celestial Roast (CELE) — Group: TRANSCENDENT, Value: 550.0Mx, Base Step: 1 in 75.0B, Base 1x Odds: 1 in 75.0B
+33. Omniversal Roast (OMNI) — Group: TRANSCENDENT, Value: 1.50Bx, Base Step: 1 in 200.0B, Base 1x Odds: 1 in 200.0B
+34. One True Bean (TRUE) — Group: ASCENDANT, Value: 10.0Bx, Base Step: 1 in 70.0T, Base 1x Odds: 1 in 70.0T
+
+## All 11 Buildings
+- Pour-Over Station: +0.10 manual brew capacity per station (Base cost: $18.0, Growth: x1.16, Unlock rev: $0.00)
+- Drum Roaster: +2 roast batch size per roaster (Base cost: $45.0, Growth: x1.18, Unlock rev: $12.0)
+- Rapid Air Roaster: -5% roast time per roaster (Base cost: $75.0, Growth: x1.18, Unlock rev: $25.0)
+- Espresso Machine: Brews +0.10 cups/s from roasted queue (Base cost: $120, Growth: x1.18, Unlock rev: $45.0)
+- Burr Grinder Array: +8% extraction yield per array (Base cost: $320, Growth: x1.19, Unlock rev: $140)
+- Sensory R&D Lab: Generates +0.05 RP/s per lab (Base cost: $620, Growth: x1.21, Unlock rev: $260)
+- Automated Kiosk: Brews +1.0 cups/s from queue & +10% demand (Base cost: $2.40K, Growth: x1.19, Unlock rev: $1.10K)
+- Micro-Roastery: -10% roast time & -3% bean spot cost (Base cost: $12.0K, Growth: x1.20, Unlock rev: $5.00K)
+- Wholesale Syndicate: Brews +7.5 cups/s from queue & +10% cup value (Base cost: $72.0K, Growth: x1.21, Unlock rev: $28.0K)
+- Orbital Hydroponics: Synthesizes +3 green/s & +30 cups/s of current Head Roast (Base cost: $580.0K, Growth: x1.23, Unlock rev: $220.0K)
+- Dyson Espresso Array: +1.0 RP/s & synthesizes +10 green/s & +50 cups/s of current Head Roast (Base cost: $6.20M, Growth: x1.26, Unlock rev: $2.00M)
+
+## All 24 Research Nodes
+- [Extraction] Precision Tamp (14.0 RP): Manual brew power x1.8 | Prereqs: None
+- [Extraction] 9-Bar Pressure Profiling (60.0 RP): Espresso Machine output x2; Extraction +25% | Prereqs: Precision Tamp
+- [Extraction] Sub-Micron Burr Geometry (240 RP): Grinder bonus x2; Global brew rate +40% | Prereqs: 9-Bar Pressure Profiling
+- [Roast Chemistry] Automated Drum Controller (10.0 RP): Unlocks [AUTO-ROAST] batch cycling toggle | Prereqs: None
+- [Roast Chemistry] Rate of Rise Mastery (15.0 RP): Hold the active roast button to auto tap | Prereqs: None
+- [Roast Chemistry] Maillard Curve Control (30.0 RP): -20% roast time & +35% roasted beans per batch | Prereqs: None
+- [Roast Chemistry] Fluid-Bed Convection (85.0 RP): -25% roast time & x2.0 rare bean luck | Prereqs: Maillard Curve Control
+- [Roast Chemistry] Auto-Compost Sieve (100 RP): Unlocks [AUTO-COMPOST] to discard roasts below your most likely tier (fee applies) | Prereqs: Fluid-Bed Convection
+- [Roast Chemistry] Cryogenic Bean Stabilization (340 RP): -30% bean drain, +50% roast yield & x2.5 luck | Prereqs: Fluid-Bed Convection
+- [Logistics] Dual-Bin Cooling Rack (14.0 RP): Expands max roast queue capacity by +2 (cap 10) | Prereqs: None
+- [Logistics] Pressurized Bean Silos (55.0 RP): Expands max roast queue capacity by +2 (cap 10) | Prereqs: Dual-Bin Cooling Rack
+- [Logistics] Cryo-Vault Hopper Array (210 RP): Expands max roast queue capacity by +2 (cap 10) | Prereqs: Pressurized Bean Silos
+- [Logistics] Cryogenic Overflow Racks (420 RP): Expands max roast queue capacity by +2 (cap 10) | Prereqs: Cryo-Vault Hopper Array
+- [Logistics] Auto-Restock Contract (16.0 RP): Unlocks [AUTO-BUY BEANS] supply toggle | Prereqs: None
+- [Logistics] Automated Ad Agency (20.0 RP): Unlocks [AUTO-MARKETING] demand scaling toggle | Prereqs: None
+- [Logistics] Direct-Trade Futures (75.0 RP): Green bean market price -35%; queue discard fee -25% | Prereqs: Auto-Restock Contract
+- [Logistics] Dynamic Price Algorithm (270 RP): Unlocks [AUTO-PRICE] revenue optimizer | Prereqs: Direct-Trade Futures
+- [Logistics] Night-Shift Drip Protocol (140 RP): Offline progress efficiency +30% (to 80%+) | Prereqs: Auto-Restock Contract
+- [Neuro-Caffeination] Micro-Foam Aesthetics (30.0 RP): Base demand +45% | Prereqs: None
+- [Neuro-Caffeination] Double-Shot Loyalty (120 RP): Price tolerance +35% | Prereqs: Micro-Foam Aesthetics
+- [Neuro-Caffeination] Collective Caffeination (490 RP): Every 50 total buildings adds +12% compounding output | Prereqs: Double-Shot Loyalty
+- [Quantum Brew] Supercritical CO2 Lab (920 RP): All brew/RP x2 & x3.0 rare bean luck | Prereqs: Sub-Micron Burr Geometry, Cryogenic Bean Stabilization
+- [Quantum Brew] Temporal Crema Folding (2.40K RP): Cup output +40%, -25% roast time & +25% Golden Beans | Prereqs: Supercritical CO2 Lab
+- [Quantum Brew] Singularity Roast (7.00K RP): Multiplies cup value by (1 + log10(runCups) * 0.45) | Prereqs: Temporal Crema Folding, Collective Caffeination
+
+## All 14 Ascension (Golden Bean) Upgrades
+- Chrono-Drum Acceleration (Base: 1 GB, Max Lvl: 25): Cuts roast time by 20% compounding per level (from 120s)
+- Serendipity Calibration (Base: 1 GB, Max Lvl: 35): Multiplies rare bean roast odds by 2.2x per level
+- Jumbo Drum Capacity (Base: 2 GB, Max Lvl: 20): +50% beans roasted per batch per level
+- Vaulted Bean Hoppers (Base: 2 GB, Max Lvl: 4): +2 starting roast queue capacity per level (max 10)
+- Ancestral Roast (Base: 2 GB, Max Lvl: 35): +30% compounding brew, demand & sale value per level
+- Compost Brokerage (Base: 2 GB, Max Lvl: 10): -25% queue discard fee & refunds 20% green beans
+- Seed Capital (Base: 1 GB, Max Lvl: 10): Start runs with $100 * 4^(lvl-1) & extra green beans
+- Elasticity Mastery (Base: 3 GB, Max Lvl: 12): +25% price tolerance & softer demand drop per level
+- Auto-Roast Memory (Base: 3 GB, Max Lvl: 1): Permanently keeps [AUTO-ROAST] unlocked across ascensions
+- Auto-Buy Memory (Base: 3 GB, Max Lvl: 1): Permanently keeps [AUTO-BUY] unlocked across ascensions
+- Auto-Price Memory (Base: 10 GB, Max Lvl: 1): Permanently keeps [AUTO-PRICE] unlocked across ascensions
+- Auto-Compost Memory (Base: 50 GB, Max Lvl: 1): Permanently keeps [AUTO-COMPOST] unlocked across ascensions
+- Auto-Marketing Memory (Base: 25 GB, Max Lvl: 1): Permanently keeps [AUTO-MARKETING] unlocked across ascensions
+- Perpetual Offline Drip (Base: 1 GB, Max Lvl: 5): +10% offline efficiency per level (cap 100%)
+
+## All 5 Transcendence (One True Bean) Upgrades
+- Rate of Rise Mastery (Cost: 2 OTB, Max Lvl: 1): Permanently unlocks Rate of Rise Mastery (hold to auto tap) and raises max roast speed multiplier to 3.00x
+- Transcendent Reservoir (Cost: 3 OTB, Max Lvl: 1): Prevents your OTB Active Luck Bonus from resetting between Ascensions (still resets on Transcendence)
+- Auto-Research (Cost: 3 OTB, Max Lvl: 1): Unlocks [AUTO-R&D] toggle to automatically research affordable nodes
+- Auto-Marketing (Cost: 3 OTB, Max Lvl: 1): Unlocks Auto-Marketing R&D (20 RP) & Memory (25 GB) to auto-buy Marketing
+- Auto-Compost (Cost: 5 OTB, Max Lvl: 1): Unlocks Auto-Compost R&D (100 RP) & Memory (50 GB) to auto-discard roasts below your most likely tier
+
+## Frequently Asked Questions
+Q: What is Incremental Coffee?
+A: A free, offline-first Android idle coffee roasting game with a retro monospace terminal UI by Caleb Jones.
+Q: What is the rarest roast?
+A: The Ascendant One True Bean (TRUE), base step 1 in 70T, value multiplier 10,000,000,000x.
+Q: Does it have in-app purchases or forced ads?
+A: No IAPs, no subscriptions, and no forced interstitial ads. Only optional rewarded ads for a temporary 1.5x luck boost.
+Q: Does it work offline and support save export?
+A: Yes, fully offline with local saves and clipboard export/import in the [SYS] tab.

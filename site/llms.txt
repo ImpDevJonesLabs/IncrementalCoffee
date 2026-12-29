@@ -1,0 +1,24 @@
+# Incremental Coffee
+
+> A free, offline-first terminal idle and incremental coffee roasting game for Android (com.coffeeinc.game), published by Caleb Jones. Roast 34 rare bean tiers up to the One True Bean, build 11 roastery facilities, research 24 R&D nodes across 5 branches, ascend with Golden Beans, and unlock Transcendence.
+
+- Platform: Android 8.0+
+- Current Version: 1.2.1
+- Google Play: https://play.google.com/store/apps/details?id=com.coffeeinc.game
+- Website: https://impdevjoneslabs.github.io/IncrementalCoffee/
+- Developer: Caleb Jones (joneslabs13@gmail.com)
+- Monetization: Free, no in-app purchases, no subscriptions, optional rewarded ads only (1.5x luck boost)
+- Account / Saves: No account required; local device saves with clipboard export/import and offline progress (50% base, upgradable to 100%)
+
+## Key Pages
+
+- [Home](https://impdevjoneslabs.github.io/IncrementalCoffee/): Overview, screenshots, game facts, and Google Play download link.
+- [All 34 Roast Tiers & Luck Odds Calculator](https://impdevjoneslabs.github.io/IncrementalCoffee/roasts.html): Exact roll formula, base denominators, value multipliers, and interactive odds calculator.
+- [Buildings, Research & Ascension Guide](https://impdevjoneslabs.github.io/IncrementalCoffee/guide.html): Complete reference for all 11 buildings, 24 R&D nodes, 14 Ascension upgrades, and 5 Transcendence upgrades.
+- [FAQ & About](https://impdevjoneslabs.github.io/IncrementalCoffee/faq.html): Direct answers to player questions about the One True Bean, offline play, saves, ads, themes, and support.
+- [Privacy Policy](https://impdevjoneslabs.github.io/IncrementalCoffee/privacy.html): App data and Google Mobile Ads privacy disclosure (effective December 10, 2026).
+- [Terms of Service](https://impdevjoneslabs.github.io/IncrementalCoffee/terms.html): Terms governing use of the Android app (effective December 10, 2026).
+
+## Full Knowledge Base
+
+- [llms-full.txt](https://impdevjoneslabs.github.io/IncrementalCoffee/llms-full.txt): Single-file plain-text reference containing all 34 roasts, 11 buildings, 24 research nodes, 14 prestige upgrades, 5 transcendence upgrades, and FAQs.

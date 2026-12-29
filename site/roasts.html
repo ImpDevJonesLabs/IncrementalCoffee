@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>All 34 Roast Tiers &amp; Luck Odds Calculator — Incremental Coffee</title>
+  <meta name="description" content="Complete Roast Quality Almanac for Incremental Coffee: all 34 bean tiers from Dark Roast to One True Bean, value multipliers, base denominators, and an interactive Luck &amp; Roast Odds Calculator.">
+  <link rel="canonical" href="https://impdevjoneslabs.github.io/IncrementalCoffee/roasts.html">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/icon-512.png">
+  <meta name="theme-color" content="#0E0D0B">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Incremental Coffee">
+  <meta property="og:title" content="All 34 Roast Tiers &amp; Luck Odds Calculator — Incremental Coffee">
+  <meta property="og:description" content="Exact drop odds, value multipliers, and an interactive Luck Calculator using Incremental Coffee's real top-down roll math.">
+  <meta property="og:url" content="https://impdevjoneslabs.github.io/IncrementalCoffee/roasts.html">
+  <meta property="og:image" content="https://impdevjoneslabs.github.io/IncrementalCoffee/assets/feature-graphic.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://impdevjoneslabs.github.io/IncrementalCoffee/assets/feature-graphic.jpg">
+
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://impdevjoneslabs.github.io/IncrementalCoffee/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Roasts & Odds Calculator",
+          "item": "https://impdevjoneslabs.github.io/IncrementalCoffee/roasts.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How many roast qualities are in Incremental Coffee?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "There are 34 roast qualities across 7 tier groups: Classic (3), Metallic (6), Gemstone (5), Cosmic (7), Exotic (6), Transcendent (6), and Ascendant (1 \u2014 the One True Bean)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are the odds of rolling the One True Bean?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The One True Bean has a base step denominator of 70 trillion (1 in 70T) and a 10,000,000,000x value multiplier. Each tier's roll chance scales with your Luck multiplier up to a 45% cap per step."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does roast probability work in Incremental Coffee?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Each batch rolls top-down from rarest (One True Bean) to most common (Dark Roast). Every non-Dark tier has stepChance = min(0.45, (1 / baseDenominator) * max(1, luckMultiplier)), so higher luck smoothly migrates outcomes toward rarer tiers."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./">
+        <img src="assets/icon-512.png" alt="Incremental Coffee icon" width="30" height="30">
+        <span>INCREMENTAL COFFEE</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="./">HOME</a>
+        <a href="roasts.html" aria-current="page">ROASTS &amp; ODDS</a>
+        <a href="guide.html">GUIDE</a>
+        <a href="faq.html">FAQ</a>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to Light Paper theme">[LIGHT]</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="./">Home</a> / <span>Roasts &amp; Odds Calculator</span>
+    </nav>
+
+    <section class="section" aria-labelledby="roasts-title">
+      <p class="eyebrow">Roast Quality Almanac</p>
+      <h1 id="roasts-title">All 34 Roast Tiers &amp; Odds Calculator</h1>
+      <p class="hero-lead">
+        Every batch in <strong>Incremental Coffee</strong> rolls top-down from the Ascendant <strong>One True Bean</strong>
+        down to <strong>Dark Roast</strong>. Each non-Dark tier uses <code>stepChance = min(0.45, (1 / baseDenominator) × luck)</code>.
+        Use the calculator below to inspect your exact odds at any Luck Multiplier.
+      </p>
+
+      <div class="calc-grid">
+        <div class="panel panel-highlight" aria-label="Luck and Roast Odds Calculator">
+          <h3>Interactive Luck Calculator</h3>
+          <div class="calc-field">
+            <label for="luck-input">Base Roast Luck Multiplier</label>
+            <input id="luck-input" type="number" min="1" step="any" value="1">
+            <input id="luck-slider" type="range" min="0" max="14" step="0.1" value="0" aria-label="Logarithmic luck multiplier slider">
+            <div class="chip-row" aria-label="Luck presets">
+              <button class="chip" type="button" data-luck-preset="1">1x</button>
+              <button class="chip" type="button" data-luck-preset="10">10x</button>
+              <button class="chip" type="button" data-luck-preset="100">100x</button>
+              <button class="chip" type="button" data-luck-preset="1000">1Kx</button>
+              <button class="chip" type="button" data-luck-preset="1000000">1Mx</button>
+              <button class="chip" type="button" data-luck-preset="1000000000">1Bx</button>
+              <button class="chip" type="button" data-luck-preset="1000000000000">1Tx</button>
+            </div>
+          </div>
+          <div class="calc-inline">
+            <label class="checkbox-label">
+              <input id="ad-boost" type="checkbox">
+              <span>+1.5x Ad Boost</span>
+            </label>
+            <div class="calc-field" style="margin-bottom:0; min-width: 180px;">
+              <label for="serendipity-level">Serendipity Level (0–35, 2.2x/lvl)</label>
+              <input id="serendipity-level" type="number" min="0" max="35" step="1" value="0">
+            </div>
+          </div>
+        </div>
+
+        <div class="panel panel-cyan" aria-live="polite">
+          <h3>Calculated Summary</h3>
+          <div class="calc-summary-row">
+            <span class="calc-summary-key">Effective Total Luck</span>
+            <span class="calc-summary-val" id="calc-total-luck">x1.00</span>
+          </div>
+          <div class="calc-summary-row">
+            <span class="calc-summary-key">Most Likely Roast</span>
+            <span class="calc-summary-val" id="calc-most-likely">Dark Roast (57.6%)</span>
+          </div>
+          <div class="calc-summary-row">
+            <span class="calc-summary-key">Expected Value Mult</span>
+            <span class="calc-summary-val" id="calc-expected-value">1.00x</span>
+          </div>
+          <div class="calc-summary-row">
+            <span class="calc-summary-key">One True Bean Odds</span>
+            <span class="calc-summary-val" id="calc-otb-odds">1 in 70.0T</span>
+          </div>
+          <p class="muted" style="font-size: 0.8rem; margin: 0.75rem 0 0;">
+            The highlighted row in the table below marks the single most likely roast tier at your current luck.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="table-heading">
+      <div class="section-header">
+        <h2 id="table-heading">Complete Almanac Table (34 Tiers)</h2>
+        <div class="chip-row" style="margin-top:0;" role="group" aria-label="Filter by rarity group">
+          <button class="chip" type="button" data-tier-filter="ALL" aria-pressed="true">ALL</button>
+          <button class="chip" type="button" data-tier-filter="CLASSIC" aria-pressed="false">CLASSIC</button>
+          <button class="chip" type="button" data-tier-filter="METALLIC" aria-pressed="false">METALLIC</button>
+          <button class="chip" type="button" data-tier-filter="GEMSTONE" aria-pressed="false">GEMSTONE</button>
+          <button class="chip" type="button" data-tier-filter="COSMIC" aria-pressed="false">COSMIC</button>
+          <button class="chip" type="button" data-tier-filter="EXOTIC" aria-pressed="false">EXOTIC</button>
+          <button class="chip" type="button" data-tier-filter="TRANSCENDENT" aria-pressed="false">TRANSCENDENT</button>
+          <button class="chip" type="button" data-tier-filter="ASCENDANT" aria-pressed="false">ASCENDANT</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col" class="num">#</th>
+              <th scope="col">Roast Quality</th>
+              <th scope="col">Group</th>
+              <th scope="col" class="num">Value Mult</th>
+              <th scope="col" class="num">Base Step Odds</th>
+              <th scope="col" class="num">Roll Probability</th>
+            </tr>
+          </thead>
+          <tbody id="roast-odds-body">
+          <tr data-roast-id="DARK" data-name="Dark Roast" data-group="CLASSIC" data-denom="2.0" data-value="1.0" class="is-most-likely"><td class="num muted">1</td><td><strong>Dark Roast</strong> <code class="muted">DARK</code></td><td><span class="tier-badge tier-classic">Classic</span></td><td class="num">1.00x</td><td class="num">Fallback</td><td class="num" data-odds-cell>57.6%</td></tr>
+          <tr data-roast-id="MEDIUM" data-name="Medium Roast" data-group="CLASSIC" data-denom="3.8" data-value="1.6"><td class="num muted">2</td><td><strong>Medium Roast</strong> <code class="muted">MED</code></td><td><span class="tier-badge tier-classic">Classic</span></td><td class="num">1.60x</td><td class="num">1 in 3.80</td><td class="num" data-odds-cell>20.6%</td></tr>
+          <tr data-roast-id="LIGHT" data-name="Light Roast" data-group="CLASSIC" data-denom="8.5" data-value="2.5"><td class="num muted">3</td><td><strong>Light Roast</strong> <code class="muted">LIGHT</code></td><td><span class="tier-badge tier-classic">Classic</span></td><td class="num">2.50x</td><td class="num">1 in 8.50</td><td class="num" data-odds-cell>10.4%</td></tr>
+          <tr data-roast-id="COPPER" data-name="Copper Roast" data-group="METALLIC" data-denom="16.0" data-value="4.0"><td class="num muted">4</td><td><strong>Copper Roast</strong> <code class="muted">COPP</code></td><td><span class="tier-badge tier-metallic">Metallic</span></td><td class="num">4.00x</td><td class="num">1 in 16.0</td><td class="num" data-odds-cell>5.91%</td></tr>
+          <tr data-roast-id="BRONZE" data-name="Bronze Roast" data-group="METALLIC" data-denom="34.0" data-value="6.5"><td class="num muted">5</td><td><strong>Bronze Roast</strong> <code class="muted">BRNZ</code></td><td><span class="tier-badge tier-metallic">Metallic</span></td><td class="num">6.50x</td><td class="num">1 in 34.0</td><td class="num" data-odds-cell>2.87%</td></tr>
+          <tr data-roast-id="SILVER" data-name="Silver Roast" data-group="METALLIC" data-denom="72.0" data-value="11.0"><td class="num muted">6</td><td><strong>Silver Roast</strong> <code class="muted">SILV</code></td><td><span class="tier-badge tier-metallic">Metallic</span></td><td class="num">11.0x</td><td class="num">1 in 72.0</td><td class="num" data-odds-cell>1.37%</td></tr>
+          <tr data-roast-id="GOLD" data-name="Gold Roast" data-group="METALLIC" data-denom="150.0" data-value="18.0"><td class="num muted">7</td><td><strong>Gold Roast</strong> <code class="muted">GOLD</code></td><td><span class="tier-badge tier-metallic">Metallic</span></td><td class="num">18.0x</td><td class="num">1 in 150</td><td class="num" data-odds-cell>1 in 151</td></tr>
+          <tr data-roast-id="PLATINUM" data-name="Platinum Roast" data-group="METALLIC" data-denom="360.0" data-value="30.0"><td class="num muted">8</td><td><strong>Platinum Roast</strong> <code class="muted">PLAT</code></td><td><span class="tier-badge tier-metallic">Metallic</span></td><td class="num">30.0x</td><td class="num">1 in 360</td><td class="num" data-odds-cell>1 in 361</td></tr>
+          <tr data-roast-id="TITANIUM" data-name="Titanium Roast" data-group="METALLIC" data-denom="750.0" data-value="52.0"><td class="num muted">9</td><td><strong>Titanium Roast</strong> <code class="muted">TITA</code></td><td><span class="tier-badge tier-metallic">Metallic</span></td><td class="num">52.0x</td><td class="num">1 in 750</td><td class="num" data-odds-cell>1 in 751</td></tr>
+          <tr data-roast-id="EMERALD" data-name="Emerald Roast" data-group="GEMSTONE" data-denom="1500.0" data-value="90.0"><td class="num muted">10</td><td><strong>Emerald Roast</strong> <code class="muted">EMER</code></td><td><span class="tier-badge tier-gemstone">Gemstone</span></td><td class="num">90.0x</td><td class="num">1 in 1.50K</td><td class="num" data-odds-cell>1 in 1.50K</td></tr>
+          <tr data-roast-id="SAPPHIRE" data-name="Sapphire Roast" data-group="GEMSTONE" data-denom="3200.0" data-value="160.0"><td class="num muted">11</td><td><strong>Sapphire Roast</strong> <code class="muted">SAPP</code></td><td><span class="tier-badge tier-gemstone">Gemstone</span></td><td class="num">160x</td><td class="num">1 in 3.20K</td><td class="num" data-odds-cell>1 in 3.20K</td></tr>
+          <tr data-roast-id="RUBY" data-name="Ruby Roast" data-group="GEMSTONE" data-denom="6800.0" data-value="280.0"><td class="num muted">12</td><td><strong>Ruby Roast</strong> <code class="muted">RUBY</code></td><td><span class="tier-badge tier-gemstone">Gemstone</span></td><td class="num">280x</td><td class="num">1 in 6.80K</td><td class="num" data-odds-cell>1 in 6.80K</td></tr>
+          <tr data-roast-id="OBSIDIAN" data-name="Obsidian Roast" data-group="GEMSTONE" data-denom="14000.0" data-value="480.0"><td class="num muted">13</td><td><strong>Obsidian Roast</strong> <code class="muted">OBSI</code></td><td><span class="tier-badge tier-gemstone">Gemstone</span></td><td class="num">480x</td><td class="num">1 in 14.0K</td><td class="num" data-odds-cell>1 in 14.0K</td></tr>
+          <tr data-roast-id="DIAMOND" data-name="Diamond Roast" data-group="GEMSTONE" data-denom="30000.0" data-value="850.0"><td class="num muted">14</td><td><strong>Diamond Roast</strong> <code class="muted">DIAM</code></td><td><span class="tier-badge tier-gemstone">Gemstone</span></td><td class="num">850x</td><td class="num">1 in 30.0K</td><td class="num" data-odds-cell>1 in 30.0K</td></tr>
+          <tr data-roast-id="METEORIC" data-name="Meteoric Roast" data-group="COSMIC" data-denom="65000.0" data-value="1500.0"><td class="num muted">15</td><td><strong>Meteoric Roast</strong> <code class="muted">METE</code></td><td><span class="tier-badge tier-cosmic">Cosmic</span></td><td class="num">1.50Kx</td><td class="num">1 in 65.0K</td><td class="num" data-odds-cell>1 in 65.0K</td></tr>
+          <tr data-roast-id="SOLAR" data-name="Solar Roast" data-group="COSMIC" data-denom="140000.0" data-value="2800.0"><td class="num muted">16</td><td><strong>Solar Roast</strong> <code class="muted">SOLR</code></td><td><span class="tier-badge tier-cosmic">Cosmic</span></td><td class="num">2.80Kx</td><td class="num">1 in 140.0K</td><td class="num" data-odds-cell>1 in 140.0K</td></tr>
+          <tr data-roast-id="NEBULA" data-name="Nebula Roast" data-group="COSMIC" data-denom="300000.0" data-value="5200.0"><td class="num muted">17</td><td><strong>Nebula Roast</strong> <code class="muted">NEBU</code></td><td><span class="tier-badge tier-cosmic">Cosmic</span></td><td class="num">5.20Kx</td><td class="num">1 in 300.0K</td><td class="num" data-odds-cell>1 in 300.0K</td></tr>
+          <tr data-roast-id="PULSAR" data-name="Pulsar Roast" data-group="COSMIC" data-denom="650000.0" data-value="9500.0"><td class="num muted">18</td><td><strong>Pulsar Roast</strong> <code class="muted">PULS</code></td><td><span class="tier-badge tier-cosmic">Cosmic</span></td><td class="num">9.50Kx</td><td class="num">1 in 650.0K</td><td class="num" data-odds-cell>1 in 650.0K</td></tr>
+          <tr data-roast-id="QUASAR" data-name="Quasar Roast" data-group="COSMIC" data-denom="1400000.0" data-value="18000.0"><td class="num muted">19</td><td><strong>Quasar Roast</strong> <code class="muted">QUAS</code></td><td><span class="tier-badge tier-cosmic">Cosmic</span></td><td class="num">18.0Kx</td><td class="num">1 in 1.40M</td><td class="num" data-odds-cell>1 in 1.40M</td></tr>
+          <tr data-roast-id="GALACTIC" data-name="Galactic Roast" data-group="COSMIC" data-denom="3000000.0" data-value="35000.0"><td class="num muted">20</td><td><strong>Galactic Roast</strong> <code class="muted">GALA</code></td><td><span class="tier-badge tier-cosmic">Cosmic</span></td><td class="num">35.0Kx</td><td class="num">1 in 3.00M</td><td class="num" data-odds-cell>1 in 3.00M</td></tr>
+          <tr data-roast-id="COSMIC" data-name="Cosmic Roast" data-group="COSMIC" data-denom="7000000.0" data-value="72000.0"><td class="num muted">21</td><td><strong>Cosmic Roast</strong> <code class="muted">COSM</code></td><td><span class="tier-badge tier-cosmic">Cosmic</span></td><td class="num">72.0Kx</td><td class="num">1 in 7.00M</td><td class="num" data-odds-cell>1 in 7.00M</td></tr>
+          <tr data-roast-id="DARK_MATTER" data-name="Dark Matter Roast" data-group="EXOTIC" data-denom="16000000.0" data-value="150000.0"><td class="num muted">22</td><td><strong>Dark Matter Roast</strong> <code class="muted">DKMT</code></td><td><span class="tier-badge tier-exotic">Exotic</span></td><td class="num">150.0Kx</td><td class="num">1 in 16.0M</td><td class="num" data-odds-cell>1 in 16.0M</td></tr>
+          <tr data-roast-id="LIGHT_MATTER" data-name="Light Matter Roast" data-group="EXOTIC" data-denom="36000000.0" data-value="320000.0"><td class="num muted">23</td><td><strong>Light Matter Roast</strong> <code class="muted">LTMT</code></td><td><span class="tier-badge tier-exotic">Exotic</span></td><td class="num">320.0Kx</td><td class="num">1 in 36.0M</td><td class="num" data-odds-cell>1 in 36.0M</td></tr>
+          <tr data-roast-id="ANTIMATTER" data-name="Antimatter Roast" data-group="EXOTIC" data-denom="80000000.0" data-value="680000.0"><td class="num muted">24</td><td><strong>Antimatter Roast</strong> <code class="muted">ANTI</code></td><td><span class="tier-badge tier-exotic">Exotic</span></td><td class="num">680.0Kx</td><td class="num">1 in 80.0M</td><td class="num" data-odds-cell>1 in 80.0M</td></tr>
+          <tr data-roast-id="QUANTUM_FOAM" data-name="Quantum Foam Roast" data-group="EXOTIC" data-denom="180000000.0" data-value="1450000.0"><td class="num muted">25</td><td><strong>Quantum Foam Roast</strong> <code class="muted">QFOAM</code></td><td><span class="tier-badge tier-exotic">Exotic</span></td><td class="num">1.45Mx</td><td class="num">1 in 180.0M</td><td class="num" data-odds-cell>1 in 180.0M</td></tr>
+          <tr data-roast-id="TACHYON" data-name="Tachyon Roast" data-group="EXOTIC" data-denom="400000000.0" data-value="3200000.0"><td class="num muted">26</td><td><strong>Tachyon Roast</strong> <code class="muted">TACH</code></td><td><span class="tier-badge tier-exotic">Exotic</span></td><td class="num">3.20Mx</td><td class="num">1 in 400.0M</td><td class="num" data-odds-cell>1 in 400.0M</td></tr>
+          <tr data-roast-id="SINGULARITY" data-name="Singularity Roast" data-group="EXOTIC" data-denom="900000000.0" data-value="7000000.0"><td class="num muted">27</td><td><strong>Singularity Roast</strong> <code class="muted">SING</code></td><td><span class="tier-badge tier-exotic">Exotic</span></td><td class="num">7.00Mx</td><td class="num">1 in 900.0M</td><td class="num" data-odds-cell>1 in 900.0M</td></tr>
+          <tr data-roast-id="ASTRAL" data-name="Astral Roast" data-group="TRANSCENDENT" data-denom="2000000000.0" data-value="16000000.0"><td class="num muted">28</td><td><strong>Astral Roast</strong> <code class="muted">ASTR</code></td><td><span class="tier-badge tier-transcendent">Transcendent</span></td><td class="num">16.0Mx</td><td class="num">1 in 2.00B</td><td class="num" data-odds-cell>1 in 2.00B</td></tr>
+          <tr data-roast-id="VOID" data-name="Void Roast" data-group="TRANSCENDENT" data-denom="5000000000.0" data-value="38000000.0"><td class="num muted">29</td><td><strong>Void Roast</strong> <code class="muted">VOID</code></td><td><span class="tier-badge tier-transcendent">Transcendent</span></td><td class="num">38.0Mx</td><td class="num">1 in 5.00B</td><td class="num" data-odds-cell>1 in 5.00B</td></tr>
+          <tr data-roast-id="HYPERDIMENSIONAL" data-name="Hyperdimensional Roast" data-group="TRANSCENDENT" data-denom="12000000000.0" data-value="90000000.0"><td class="num muted">30</td><td><strong>Hyperdimensional Roast</strong> <code class="muted">HYPR</code></td><td><span class="tier-badge tier-transcendent">Transcendent</span></td><td class="num">90.0Mx</td><td class="num">1 in 12.0B</td><td class="num" data-odds-cell>1 in 12.0B</td></tr>
+          <tr data-roast-id="CHRONO" data-name="Chrono Roast" data-group="TRANSCENDENT" data-denom="30000000000.0" data-value="220000000.0"><td class="num muted">31</td><td><strong>Chrono Roast</strong> <code class="muted">CHRN</code></td><td><span class="tier-badge tier-transcendent">Transcendent</span></td><td class="num">220.0Mx</td><td class="num">1 in 30.0B</td><td class="num" data-odds-cell>1 in 30.0B</td></tr>
+          <tr data-roast-id="CELESTIAL" data-name="Celestial Roast" data-group="TRANSCENDENT" data-denom="75000000000.0" data-value="550000000.0"><td class="num muted">32</td><td><strong>Celestial Roast</strong> <code class="muted">CELE</code></td><td><span class="tier-badge tier-transcendent">Transcendent</span></td><td class="num">550.0Mx</td><td class="num">1 in 75.0B</td><td class="num" data-odds-cell>1 in 75.0B</td></tr>
+          <tr data-roast-id="OMNIVERSAL" data-name="Omniversal Roast" data-group="TRANSCENDENT" data-denom="200000000000.0" data-value="1500000000.0"><td class="num muted">33</td><td><strong>Omniversal Roast</strong> <code class="muted">OMNI</code></td><td><span class="tier-badge tier-transcendent">Transcendent</span></td><td class="num">1.50Bx</td><td class="num">1 in 200.0B</td><td class="num" data-odds-cell>1 in 200.0B</td></tr>
+          <tr data-roast-id="ONE_TRUE_BEAN" data-name="One True Bean" data-group="ASCENDANT" data-denom="70000000000000.0" data-value="10000000000.0"><td class="num muted">34</td><td><strong>One True Bean</strong> <code class="muted">TRUE</code></td><td><span class="tier-badge tier-ascendant">Ascendant</span></td><td class="num">10.0Bx</td><td class="num">1 in 70.0T</td><td class="num" data-odds-cell>1 in 70.0T</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="how-odds-heading">
+      <h2 id="how-odds-heading">How the Top-Down Roll Works</h2>
+      <div class="prose">
+        <p>
+          When a roast batch completes, Incremental Coffee walks backward from the rarest tier
+          (<strong>One True Bean</strong>) down to <strong>Dark Roast</strong>. For each tier, it calculates:
+        </p>
+        <p class="panel mono">stepChance(quality, luck) = min(0.45, (1 / baseDenominator) × max(1, luck))</p>
+        <p>
+          Because each individual step is capped at <strong>45%</strong>, increasing your luck never collapses the entire
+          table to a single tier instantly—instead, it smoothly pushes the probability bell curve upward through
+          Metallic, Gemstone, Cosmic, Exotic, Transcendent, and finally the Ascendant <strong>One True Bean</strong>.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 Caleb Jones · Incremental Coffee (<code>com.coffeeinc.game</code>)</div>
+      <div class="footer-links">
+        <a href="https://play.google.com/store/apps/details?id=com.coffeeinc.game" rel="noopener">Google Play</a>
+        <a href="roasts.html">Roasts &amp; Odds</a>
+        <a href="guide.html">Guide</a>
+        <a href="faq.html">FAQ</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms</a>
+        <a href="llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+  <script src="script.js" defer></script>
+</body>
+</html>
